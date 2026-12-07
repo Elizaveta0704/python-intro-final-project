@@ -1,5 +1,12 @@
+import os
 import requests
-API_KEY = "rc_live_024c5c517f2c4dd390ff0f493ab1803c"
+
+API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
+
+if not API_KEY:
+    print("No API key found. Set RESTCOUNTRIES_API_KEY and try again.")
+    exit()
+    
 API_URL = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population,currencies&limit=100"
 headers = {
     "Authorization": f"Bearer {API_KEY}"
@@ -108,15 +115,14 @@ def main():
         print("No data returned.")
         return
     
-    print(f"Fetched {len(records)} records.")
     while True:
-        print('=== Country Explorer ===')
+        print('Welcome to WorldScope!')
         print('1. Search by name')
         print('2. Filter by region')
         print('3. Compare 2 countries')
         print('4. Countries and currencies')
         print('5. Quit')
-        option = input('Choose an option (1-5):')
+        option = input('Choose your option (1-5): ')
         if option == "1":
             search_country(records)
         elif option == "2":
