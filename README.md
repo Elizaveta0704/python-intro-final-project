@@ -1,16 +1,24 @@
-# [Project Title]
+# WorldScope
 
-A brief one- or two-sentence description of what this program does.
+WorldScope is a Python command-line application that allows users to explore country information. 
+Users can search for countries, filter them by region, compare two countries, and view country currencies.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [REST Countries API v5](https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population,currencies&limit=100) API.
+The API provides country information, including:
+-Country name
+-Capital city
+-Region
+-Population
+-Currency
+
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
+   git clone https://github.com/Elizaveta0704/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
@@ -31,12 +39,21 @@ This project uses the [API Name](https://api-url-here.com) API.
 ```bash
 python main.py
 ```
-
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+When the program starts, it fetches country data from the REST Countries API and displays the WorldScope menu.
+Users can choose one of five options:
+-Search by name
+-Filter by region
+-Compare 2 countries
+-Countries and currencies
+-Quit
+Enter the corresponding number to select an option. 
+The program displays the requested information and returns to the main menu until the user chooses to quit.
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
+Search by name — enter a full or partial country name to find matching countries and display their information, including population, region, capital, and currency.
 
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+- **Filter by region** — enter a region name to display all countries matching that region.
+- **Compare 2 countries** — enter the names of two countries to display their region, population, and currency side by side.
+- **Countries and currencies** — display a list of available countries and their currencies.
+- **Quit** — exit the application.
