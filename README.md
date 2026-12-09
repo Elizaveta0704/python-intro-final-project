@@ -7,11 +7,11 @@ Users can search for countries, filter them by region, compare two countries, an
 
 This project uses the [REST Countries API v5](https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population,currencies&limit=100) API.
 The API provides country information, including:
--Country name
--Capital city
--Region
--Population
--Currency
+- Country name
+- Capital city
+- Region
+- Population
+- Currency
 
 
 ## Installation
@@ -41,18 +41,17 @@ python main.py
 ```
 When the program starts, it fetches country data from the REST Countries API and displays the WorldScope menu.
 Users can choose one of five options:
--Search by name
--Filter by region
--Compare 2 countries
--Countries and currencies
--Quit
+- Search by name
+- Filter by region
+- Compare 2 countries
+- Countries and currencies
+- Quit
 Enter the corresponding number to select an option. 
 The program displays the requested information and returns to the main menu until the user chooses to quit.
 
 ## CLI Interactions
 
-Search by name — enter a full or partial country name to find matching countries and display their information, including population, region, capital, and currency.
-
+- **Search by name** — enter a full or partial country name to find matching countries and display their information, including population, region, capital, and currency.
 - **Filter by region** — enter a region name to display all countries matching that region.
 - **Compare 2 countries** — enter the names of two countries to display their region, population, and currency side by side.
 - **Countries and currencies** — display a list of available countries and their currencies.
