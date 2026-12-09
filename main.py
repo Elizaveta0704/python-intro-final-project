@@ -1,4 +1,5 @@
 import os
+import csv
 import requests
 
 API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
@@ -36,6 +37,41 @@ def process_data(data):
             result[-1]["currency"] = currency.get("name", "Unknown")
             break
     return result
+
+def clean_data(records):
+    clean_records = []
+    for record in records:
+        name = record.get('name')
+        if not name:
+            continue
+        name = name.strip()
+        if not name:
+            continue    
+        region = record.get("region")
+        if not region:
+            region = "Unknown"
+
+        capital = record.get("capital")
+        if not capital:
+            capital = "N/A"
+
+        currency = record.get("currency")
+        if not currency:
+            currency = "Unknown"    
+
+        try:
+            population = int(record.get("population"))  
+        except (ValueError, TypeError):
+            continue 
+        clean_records.append({"name": name, "population": population, "region": region, "capital": capital, "currency": currency}) 
+    return clean_records  
+
+def export_to_csv(records):
+    with open('worldscope.csv', 'w', encoding='utf-8', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=['name', 'population', 'region', 'capital', 'currency'])
+        writer.writeheader()
+        writer.writerows(records)      
+
 
 def display_results(results):
     if not results:
@@ -110,6 +146,8 @@ def main():
         return
     
     records = process_data(data)
+    records = clean_data(records)
+    export_to_csv(records)
 
     if not records:
         print("No data returned.")

@@ -57,3 +57,5 @@ Search by name — enter a full or partial country name to find matching countri
 - **Compare 2 countries** — enter the names of two countries to display their region, population, and currency side by side.
 - **Countries and currencies** — display a list of available countries and their currencies.
 - **Quit** — exit the application.
+
+## Data Cleaning Decisions
