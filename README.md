@@ -59,3 +59,7 @@ Search by name — enter a full or partial country name to find matching countri
 - **Quit** — exit the application.
 
 ## Data Cleaning Decisions
+The data cleaning function removes records with missing or empty country names and strips extra whitespace from country names. 
+Population values are converted to integers, and records with invalid or missing population values are skipped. 
+Missing region, capital, and currency values are replaced with default values such as "Unknown" and "N/A". 
+The cleaned dataset includes five fields: name, population, region, capital, and currency.
