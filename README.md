@@ -62,3 +62,6 @@ The data cleaning function removes records with missing or empty country names a
 Population values are converted to integers, and records with invalid or missing population values are skipped. 
 Missing region, capital, and currency values are replaced with default values such as "Unknown" and "N/A". 
 The cleaned dataset includes five fields: name, population, region, capital, and currency.
+## Video Demo
+
+Watch the video demonstration of WorldScope: [WorldScope Video Demo](https://www.loom.com/share/90c40a148da94cf7ab8de81018e279ba)
